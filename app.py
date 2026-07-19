@@ -4,7 +4,7 @@ from flask import Flask, render_template, request
 import pandas as pd
 import joblib
 app = Flask(__name__)
-df = pd.read_csv("C:/Users/Hema/OneDrive/Desktop/office_employee_attendance_100000_rows.csv")
+df = pd.read_csv("office_employee_attendance_100000_rows.csv")
 print(df.head())
 print(df.columns)
 print(df["Attendance"].value_counts())

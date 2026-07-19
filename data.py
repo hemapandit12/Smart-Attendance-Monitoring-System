@@ -6,7 +6,7 @@ import sklearn
 
 # Loading Dataset and cleaning data
 
-df = pd.read_csv("C:/Users/Hema/AppData/Local/Packages/5319275A.WhatsAppDesktop_cv1g1gvanyjgm/LocalState/sessions/C9A22F136838181D933D5CDFA8CE565C94429E9D/transfers/2026-29/office_employee_attendance_100000_rows.csv")
+df = pd.read_csv("office_employee_attendance_100000_rows.csv")
 
 print(df)
 print(df.info())
