@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h1>Prediction Result</h1>
+    <p>AI-Based Smart Attendance Monitoring System</p>
+</div>
+
+<div class="result-card">
+
+    {% if prediction == "Present" %}
+        <h1>🟢 Present</h1>
+        <p>The employee is predicted to be <b>Present</b>.</p>
+
+    {% elif prediction == "Absent" %}
+        <h1>🔴 Absent</h1>
+        <p>The employee is predicted to be <b>Absent</b>.</p>
+
+    {% else %}
+        <h1>🟡 Leave</h1>
+        <p>The employee is predicted to be on <b>Leave</b>.</p>
+    {% endif %}
+
+    <br>
+
+    <a href="/">
+        <button>⬅ Back to Dashboard</button>
+    </a>
+
+</div>
+
+</body>
+</html>

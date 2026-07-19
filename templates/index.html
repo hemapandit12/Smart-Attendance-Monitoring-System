@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Attendance Monitoring System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+
+<div class="navbar">
+    <h1>Smart Attendance Monitoring System</h1>
+    <p>AI & ML Based Employee Attendance Prediction</p>
+</div>
+
+
+<div class="cards">
+
+    <div class="card total">
+        <h3>Total Employees</h3>
+        <h2>{{ total }}</h2>
+    </div>
+
+    <div class="card present">
+        <h3>Present</h3>
+        <h2>{{ present }}</h2>
+    </div>
+
+    <div class="card absent">
+        <h3>Absent</h3>
+        <h2>{{ absent }}</h2>
+    </div>
+
+    <div class="card leave">
+        <h3>Leave</h3>
+        <h2>{{ leave }}</h2>
+    </div>
+
+    <div class="card hours">
+        <h3>Average Hours</h3>
+        <h2>{{ avg }}</h2>
+    </div>
+
+    <div class="card accuracy">
+        <h3>Model Accuracy</h3>
+        <h2>{{ accuracy }}%</h2>
+    </div>
+
+</div>
+
+
+<div class="chart-section">
+
+    <h2>Attendance Overview</h2>
+
+    <img src="{{ url_for('static', filename='attendance_chart.png') }}"
+         alt="Attendance Chart">
+
+</div>
+
+<div class="prediction-section">
+
+    <h2>Predict Employee Attendance</h2>
+
+    <form action="/predict" method="POST">
+
+        <div class="form-group">
+            <label>Department</label>
+            <select name="Department">
+                <option>Admin</option>
+                <option>HR</option>
+                <option>Marketing</option>
+                <option>Finance</option>
+                <option>IT</option>
+                <option>Sales</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Location</label>
+            <select name="Location">
+                <option>Office</option>
+                <option>WFH</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Working Hours</label>
+            <input type="number" step="0.1" name="Working_Hours" required>
+        </div>
+
+        <div class="form-group">
+            <label>WiFi Connected</label>
+            <select name="WiFi_Connected">
+                <option>Yes</option>
+                <option>No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Late</label>
+            <select name="Late">
+                <option>No</option>
+                <option>Yes</option>
+            </select>
+        </div>
+
+        <button type="submit">
+            Predict Attendance
+        </button>
+
+    </form>
+
+</div>
+
+<footer class="footer">
+    <p>Smart Attendance Monitoring System using AI & ML</p>
+    <p>Developed by Hema Pandit</p>
+</footer>
+
+
+</body>
+</html>
